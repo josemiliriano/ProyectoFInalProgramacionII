@@ -1,0 +1,16 @@
+﻿@using Domain.Entities
+@model Tarea
+
+<h2>Eliminar Tarea</h2>
+
+<div class="alert alert-warning">
+    <p><strong>@Model.Title</strong></p>
+    <p>@Model.Description</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

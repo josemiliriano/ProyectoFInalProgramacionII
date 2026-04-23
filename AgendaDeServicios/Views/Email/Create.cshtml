@@ -1,0 +1,30 @@
+﻿@using Application.Email.Dto
+@model EmailDto
+
+@{
+    ViewData["Title"] = "Crear Email";
+}
+
+<h2>Crear Email</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="form-group">
+        <label>Persona</label>
+        <select asp-for="PersonId" class="form-control">
+            <option value="">Seleccione</option>
+            @foreach (var p in ViewBag.Persons)
+            {
+                <option value="@p.Id">@p.Name @p.LastName</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="email" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+
+</form>

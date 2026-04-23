@@ -1,0 +1,45 @@
+﻿@using Application.Process.Dto
+@model ProcessDto
+
+<h2>Crear Tarea</h2>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Usuario</label>
+        <select asp-for="UserId" class="form-control">
+            @foreach (var u in ViewBag.Users)
+            {
+                <option value="@u.Id">@u.Email</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Persona</label>
+        <select asp-for="PersonId" class="form-control">
+            <option value="">Opcional</option>
+            @foreach (var p in ViewBag.Persons)
+            {
+                <option value="@p.Id">@p.Name @p.LastName</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Título</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div>
+        <label>Descripción</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div>
+        <label>Fecha Expiración</label>
+        <input asp-for="ExpirationDate" type="date" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+</form>

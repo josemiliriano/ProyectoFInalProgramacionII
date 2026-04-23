@@ -1,0 +1,16 @@
+﻿@using Domain.Entities
+@model Telefono
+
+<h2>Eliminar Teléfono</h2>
+
+<div class="alert alert-warning">
+    <p>Número: @Model.Number</p>
+    <p>Tipo: @Model.Type</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

@@ -1,0 +1,29 @@
+﻿@using Application.Phone.Dto
+@model PhoneDto
+
+<h2>Crear Teléfono</h2>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Persona</label>
+        <select asp-for="PersonId" class="form-control">
+            @foreach (var p in ViewBag.Persons)
+            {
+                <option value="@p.Id">@p.Name @p.LastName</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Número</label>
+        <input asp-for="Number" class="form-control" />
+    </div>
+
+    <div>
+        <label>Tipo</label>
+        <input asp-for="Type" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+</form>

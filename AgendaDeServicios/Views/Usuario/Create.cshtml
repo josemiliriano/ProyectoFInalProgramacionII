@@ -1,0 +1,35 @@
+﻿@using Application.UsuariosContactos.Dto
+@model UserCreateDto
+
+<h2>Crear Usuario</h2>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Persona</label>
+        <select asp-for="PersonaId" class="form-control">
+            <option>Seleccione</option>
+            @foreach (var p in ViewBag.Persons)
+            {
+                <option value="@p.Id">@p.FullName</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+    </div>
+
+    <div>
+        <label>Activo</label>
+        <input asp-for="Activo" type="checkbox" />
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+</form>

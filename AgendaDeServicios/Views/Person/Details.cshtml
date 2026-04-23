@@ -1,0 +1,18 @@
+﻿@model Domain.Entities.Person
+
+@{
+    ViewData["Title"] = "Detalles Persona";
+}
+
+<h2>Detalles Persona</h2>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>Nombre:</strong> @Model.Name</p>
+        <p><strong>Apellido:</strong> @Model.LastName</p>
+        <p><strong>Dirección:</strong> @Model.Address</p>
+        <p><strong>Fecha Nacimiento:</strong> @Model.Birthdate?.ToShortDateString()</p>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Volver</a>

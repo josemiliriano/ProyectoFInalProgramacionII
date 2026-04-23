@@ -1,0 +1,32 @@
+﻿@using Domain.Entities
+@model IEnumerable<Telefono>
+
+<h2>Lista de Teléfonos</h2>
+
+<a asp-action="Create" class="btn btn-success">Nuevo Teléfono</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Tipo</th>
+            <th>Persona</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Number</td>
+                <td>@item.Type</td>
+                <td>@item.Person?.Name @item.Person?.LastName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
